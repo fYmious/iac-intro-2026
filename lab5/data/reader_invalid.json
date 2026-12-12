@@ -1,0 +1,22 @@
+{
+  "role_name": "reader",
+  "role": {
+    "cluster": [
+      "manage"
+    ],
+    "indices": [
+      {
+        "names": [
+          "*"
+        ],
+        "privileges": [
+          "read",
+          "write",
+          "delete"
+        ]
+      }
+    ],
+    "applications": [],
+    "run_as": []
+  }
+}
