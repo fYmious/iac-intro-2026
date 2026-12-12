@@ -1,0 +1,21 @@
+{
+  "role_name": "cluster_admin",
+  "role": {
+    "cluster": [
+      "monitor",
+      "manage"
+    ],
+    "indices": [
+      {
+        "names": [
+          "*"
+        ],
+        "privileges": [
+          "read"
+        ]
+      }
+    ],
+    "applications": [],
+    "run_as": []
+  }
+}

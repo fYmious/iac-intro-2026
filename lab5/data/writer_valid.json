@@ -1,0 +1,18 @@
+{
+  "role_name": "writer",
+  "role": {
+    "cluster": [],
+    "indices": [
+      {
+        "names": [
+          "logs"
+        ],
+        "privileges": [
+          "create_doc"
+        ]
+      }
+    ],
+    "applications": [],
+    "run_as": []
+  }
+}
