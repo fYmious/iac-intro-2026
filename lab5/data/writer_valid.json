@@ -1,18 +1,5 @@
 {
-  "role_name": "writer",
-  "role": {
-    "cluster": [],
-    "indices": [
-      {
-        "names": [
-          "logs"
-        ],
-        "privileges": [
-          "create_doc"
-        ]
-      }
-    ],
-    "applications": [],
-    "run_as": []
-  }
+  "role": "writer",
+  "method": "POST",
+  "path": "/logs/_doc"
 }

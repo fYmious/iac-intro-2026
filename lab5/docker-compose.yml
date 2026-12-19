@@ -1,4 +1,14 @@
 services:
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    container_name: opensearch
+    environment:
+      - discovery.type=single-node
+      - plugins.security.disabled=true
+      - OPENSEARCH_INITIAL_ADMIN_PASSWORD=Strong_Pass123!
+    ports:
+      - "9200:9200"
+
   opa:
     image: openpolicyagent/opa:1.9.0
     container_name: opa
@@ -6,12 +16,9 @@ services:
       - run
       - --server
       - --addr=0.0.0.0:8181
-      - --log-level=info
       - /policies
     ports:
       - "8181:8181"
     volumes:
       - ./policies:/policies:ro
-      - ./data:/data:ro
       - ./tests:/tests:ro
-    restart: unless-stopped

@@ -1,59 +1,23 @@
-package elasticsearch.roles
+package elasticsearch.authz
 
 import rego.v1
 
 default allow := false
 
-writer_valid if {
-    input.role.cluster == []
-
-    input.role.indices == [
-        {
-            "names": ["logs"],
-            "privileges": ["create_doc"]
-        }
-    ]
-
-    input.role.applications == []
-    input.role.run_as == []
+allow if {
+    input.role == "writer"
+    input.method == "POST"
+    regex.match(`^/logs(/_doc|/_bulk)?/?$`, input.path)
 }
 
 allow if {
-    input.role_name == "writer"
-    writer_valid
-}
-
-reader_valid if {
-    input.role.cluster == []
-
-    input.role.indices == [
-        {
-            "names": ["logs*"],
-            "privileges": ["read"]
-        }
-    ]
-
-    input.role.applications == []
-    input.role.run_as == []
+    input.role == "reader"
+    input.method == "GET"
+    regex.match(`^/logs[^/]*/_search/?$`, input.path)
 }
 
 allow if {
-    input.role_name == "reader"
-    reader_valid
+    input.role == "cluster_admin"
+    input.method in {"GET", "PUT"}
+    startswith(input.path, "/_cluster/")
 }
-
-
-cluster_admin_valid if {
-    input.role.cluster == ["monitor", "manage"]
-
-    input.role.indices == []
-
-    input.role.applications == []
-    input.role.run_as == []
-}
-
-allow if {
-    input.role_name == "cluster_admin"
-    cluster_admin_valid
-}
-

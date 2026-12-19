@@ -1,22 +1,5 @@
 {
-  "role_name": "writer",
-  "role": {
-    "cluster": [
-      "manage"
-    ],
-    "indices": [
-      {
-        "names": [
-          "*"
-        ],
-        "privileges": [
-          "read",
-          "write",
-          "delete"
-        ]
-      }
-    ],
-    "applications": [],
-    "run_as": []
-  }
+  "role": "writer",
+  "method": "GET",
+  "path": "/logs/_search"
 }
