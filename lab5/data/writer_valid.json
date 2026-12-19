@@ -1,0 +1,5 @@
+{
+  "role": "writer",
+  "method": "POST",
+  "path": "/logs/_doc"
+}

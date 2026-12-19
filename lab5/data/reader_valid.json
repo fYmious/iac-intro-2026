@@ -1,0 +1,18 @@
+{
+  "role_name": "reader",
+  "role": {
+    "cluster": [],
+    "indices": [
+      {
+        "names": [
+          "logs*"
+        ],
+        "privileges": [
+          "read"
+        ]
+      }
+    ],
+    "applications": [],
+    "run_as": []
+  }
+}

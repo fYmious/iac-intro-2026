@@ -1,0 +1,5 @@
+{
+  "role": "writer",
+  "method": "GET",
+  "path": "/logs/_search"
+}
